@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALUMS - Automated Login & User Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>ALUMS</span>
+                </div>
+                <div class="nav-menu" id="navMenu">
+                    <a href="#" class="nav-link" data-page="dashboard">Dashboard</a>
+                    <a href="#" class="nav-link" data-page="admin" id="adminLink" style="display: none;">Admin Panel</a>
+                    <a href="#" class="nav-link" data-page="settings">Settings</a>
+                    <a href="#" class="nav-link logout-btn">Logout</a>
+                </div>
+                <div class="nav-toggle" id="navToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Login View -->
+            <section id="loginView" class="view active">
+                <div class="auth-container">
+                    <div class="auth-card">
+                        <div class="auth-header">
+                            <h1>Welcome Back</h1>
+                            <p>Please sign in to continue</p>
+                        </div>
+                        
+                        <form id="loginForm" class="auth-form">
+                            <div class="form-group">
+                                <label for="loginEmail">Email or Username</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-user"></i>
+                                    <input type="text" id="loginEmail" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="loginPassword">Password</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-lock"></i>
+                                    <input type="password" id="loginPassword" required>
+                                    <i class="fas fa-eye password-toggle" data-target="loginPassword"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="form-options">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="rememberMe">
+                                    <span>Remember me</span>
+                                </label>
+                                <a href="#" class="forgot-password">Forgot password?</a>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-full">
+                                <i class="fas fa-sign-in-alt"></i> Sign In
+                            </button>
+                            
+                            <div class="divider">
+                                <span>OR</span>
+                            </div>
+                            
+                            <div class="social-login">
+                                <button type="button" class="btn btn-google">
+                                    <i class="fab fa-google"></i> Continue with Google
+                                </button>
+                                <button type="button" class="btn btn-facebook">
+                                    <i class="fab fa-facebook-f"></i> Continue with Facebook
+                                </button>
+                            </div>
+                            
+                            <p class="auth-switch">
+                                Don't have an account? <a href="#" data-page="register">Sign up</a>
+                            </p>
+                        </form>
+                    </div>
+                    
+                    <div class="auth-features">
+                        <h2>Why Choose ALUMS?</h2>
+                        <div class="feature-list">
+                            <div class="feature-item">
+                                <i class="fas fa-shield-alt"></i>
+                                <div>
+                                    <h3>Enterprise Security</h3>
+                                    <p>Bank-level encryption and security protocols</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-tachometer-alt"></i>
+                                <div>
+                                    <h3>Lightning Fast</h3>
+                                    <p>Optimized for speed and performance</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-mobile-alt"></i>
+                                <div>
+                                    <h3>Any Device</h3>
+                                    <p>Works seamlessly on all devices</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Register View -->
+            <section id="registerView" class="view">
+                <div class="auth-container">
+                    <div class="auth-card">
+                        <div class="auth-header">
+                            <h1>Create Account</h1>
+                            <p>Join thousands of users already using ALUMS</p>
+                        </div>
+                        
+                        <form id="registerForm" class="auth-form">
+                            <div class="form-group">
+                                <label for="regEmail">Email</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-envelope"></i>
+                                    <input type="email" id="regEmail" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="regUsername">Username</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-user"></i>
+                                    <input type="text" id="regUsername" required>
+                                    <div class="username-check"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="regPassword">Password</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-lock"></i>
+                                    <input type="password" id="regPassword" required>
+                                    <i class="fas fa-eye password-toggle" data-target="regPassword"></i>
+                                </div>
+                                <div class="password-strength">
+                                    <div class="strength-bar"></div>
+                                    <span class="strength-text">Password strength: <span>Weak</span></span>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="regConfirmPassword">Confirm Password</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-lock"></i>
+                                    <input type="password" id="regConfirmPassword" required>
+                                    <i class="fas fa-eye password-toggle" data-target="regConfirmPassword"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="agreeTerms" required>
+                                    <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></span>
+                                </label>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-full">
+                                <i class="fas fa-user-plus"></i> Create Account
+                            </button>
+                            
+                            <p class="auth-switch">
+                                Already have an account? <a href="#" data-page="login">Sign in</a>
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dashboard View -->
+            <section id="dashboardView" class="view">
+                <div class="dashboard-container">
+                    <div class="dashboard-header">
+                        <h1>Dashboard</h1>
+                        <div class="user-info">
+                            <img src="https://picsum.photos/seed/user1/40/40.jpg" alt="User" class="user-avatar">
+                            <div class="user-details">
+                                <span class="user-name">John Doe</span>
+                                <span class="user-role">Administrator</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>1,234</h3>
+                                <p>Total Users</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>987</h3>
+                                <p>Active Users</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>99.9%</h3>
+                                <p>Security Score</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>24/7</h3>
+                                <p>Uptime</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-content">
+                        <div class="content-card">
+                            <div class="card-header">
+                                <h2>Recent Activity</h2>
+                                <a href="#" class="view-all">View All</a>
+                            </div>
+                            <div class="activity-list">
+                                <div class="activity-item">
+                                    <div class="activity-icon">
+                                        <i class="fas fa-sign-in-alt"></i>
+                                    </div>
+                                    <div class="activity-details">
+                                        <p><strong>John Doe</strong> logged in</p>
+                                        <span>2 minutes ago</span>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon">
+                                        <i class="fas fa-user-plus"></i>
+                                    </div>
+                                    <div class="activity-details">
+                                        <p><strong>Jane Smith</strong> registered a new account</p>
+                                        <span>15 minutes ago</span>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon">
+                                        <i class="fas fa-edit"></i>
+                                    </div>
+                                    <div class="activity-details">
+                                        <p><strong>Mike Johnson</strong> updated profile</p>
+                                        <span>1 hour ago</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="content-card">
+                            <div class="card-header">
+                                <h2>Quick Actions</h2>
+                            </div>
+                            <div class="action-grid">
+                                <button class="action-btn">
+                                    <i class="fas fa-user-plus"></i>
+                                    <span>Add User</span>
+                                </button>
+                                <button class="action-btn">
+                                    <i class="fas fa-file-export"></i>
+                                    <span>Export Data</span>
+                                </button>
+                                <button class="action-btn">
+                                    <i class="fas fa-chart-bar"></i>
+                                    <span>View Reports</span>
+                                </button>
+                                <button class="action-btn">
+                                    <i class="fas fa-cog"></i>
+                                    <span>Settings</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Admin Panel View -->
+            <section id="adminView" class="view">
+                <div class="admin-container">
+                    <div class="admin-header">
+                        <h1>Admin Panel</h1>
+                        <div class="admin-search">
+                            <input type="text" placeholder="Search users..." class="search-input">
+                            <button class="search-btn">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="admin-tabs">
+                        <button class="tab-btn active" data-tab="users">User Management</button>
+                        <button class="tab-btn" data-tab="logs">Activity Logs</button>
+                        <button class="tab-btn" data-tab="settings">System Settings</button>
+                    </div>
+                    
+                    <!-- User Management Tab -->
+                    <div class="tab-content active" id="usersTab">
+                        <div class="admin-actions">
+                            <button class="btn btn-primary">
+                                <i class="fas fa-plus"></i> Add New User
+                            </button>
+                            <button class="btn btn-secondary">
+                                <i class="fas fa-download"></i> Export Users
+                            </button>
+                        </div>
+                        
+                        <div class="user-table-container">
+                            <table class="user-table">
+                                <thead>
+                                    <tr>
+                                        <th><input type="checkbox" class="select-all"></th>
+                                        <th>ID</th>
+                                        <th>Avatar</th>
+                                        <th>Email</th>
+                                        <th>Username</th>
+                                        <th>Role</th>
+                                        <th>Status</th>
+                                        <th>Last Login</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><input type="checkbox" class="select-user"></td>
+                                        <td>1</td>
+                                        <td><img src="https://picsum.photos/seed/admin/40/40.jpg" alt="User"></td>
+                                        <td>admin@example.com</td>
+                                        <td>admin</td>
+                                        <td><span class="badge badge-admin">Admin</span></td>
+                                        <td><span class="badge badge-active">Active</span></td>
+                                        <td>Today, 09:30 AM</td>
+                                        <td>
+                                            <button class="btn-icon edit-btn"><i class="fas fa-edit"></i></button>
+                                            <button class="btn-icon delete-btn"><i class="fas fa-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><input type="checkbox" class="select-user"></td>
+                                        <td>2</td>
+                                        <td><img src="https://picsum.photos/seed/user2/40/40.jpg" alt="User"></td>
+                                        <td>john.doe@example.com</td>
+                                        <td>johndoe</td>
+                                        <td><span class="badge badge-user">User</span></td>
+                                        <td><span class="badge badge-active">Active</span></td>
+                                        <td>Yesterday, 03:45 PM</td>
+                                        <td>
+                                            <button class="btn-icon edit-btn"><i class="fas fa-edit"></i></button>
+                                            <button class="btn-icon delete-btn"><i class="fas fa-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><input type="checkbox" class="select-user"></td>
+                                        <td>3</td>
+                                        <td><img src="https://picsum.photos/seed/user3/40/40.jpg" alt="User"></td>
+                                        <td>jane.smith@example.com</td>
+                                        <td>janesmith</td>
+                                        <td><span class="badge badge-user">User</span></td>
+                                        <td><span class="badge badge-inactive">Inactive</span></td>
+                                        <td>Jan 20, 2023</td>
+                                        <td>
+                                            <button class="btn-icon edit-btn"><i class="fas fa-edit"></i></button>
+                                            <button class="btn-icon delete-btn"><i class="fas fa-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Activity Logs Tab -->
+                    <div class="tab-content" id="logsTab">
+                        <div class="log-filters">
+                            <div class="filter-group">
+                                <label>Date Range</label>
+                                <select>
+                                    <option>Last 24 hours</option>
+                                    <option>Last 7 days</option>
+                                    <option>Last 30 days</option>
+                                    <option>Custom Range</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label>User</label>
+                                <select>
+                                    <option>All Users</option>
+                                    <option>admin@example.com</option>
+                                    <option>john.doe@example.com</option>
+                                    <option>jane.smith@example.com</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label>Action</label>
+                                <select>
+                                    <option>All Actions</option>
+                                    <option>Login</option>
+                                    <option>Logout</option>
+                                    <option>User Registration</option>
+                                    <option>Password Change</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-filter"></i> Apply Filters
+                            </button>
+                        </div>
+                        
+                        <div class="log-table-container">
+                            <table class="log-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>User</th>
+                                        <th>Action</th>
+                                        <th>IP Address</th>
+                                        <th>Timestamp</th>
+                                        <th>Details</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>101</td>
+                                        <td>admin@example.com</td>
+                                        <td>Login</td>
+                                        <td>192.168.1.10</td>
+                                        <td>2023-01-25 09:15:30</td>
+                                        <td>Successful login from Chrome browser</td>
+                                    </tr>
+                                    <tr>
+                                        <td>102</td>
+                                        <td>john.doe@example.com</td>
+                                        <td>Password Change</td>
+                                        <td>192.168.1.25</td>
+                                        <td>2023-01-24 16:45:22</td>
+                                        <td>Password changed successfully</td>
+                                    </tr>
+                                    <tr>
+                                        <td>103</td>
+                                        <td>jane.smith@example.com</td>
+                                        <td>Login Attempt</td>
+                                        <td>192.168.1.42</td>
+                                        <td>2023-01-24 14:30:15</td>
+                                        <td>Failed login attempt - invalid password</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- System Settings Tab -->
+                    <div class="tab-content" id="settingsTab">
+                        <div class="settings-grid">
+                            <div class="settings-section">
+                                <h2>Security Settings</h2>
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <h3>Password Policy</h3>
+                                        <p>Minimum 12 characters, must include uppercase, lowercase, numbers, and special characters</p>
+                                    </div>
+                                    <button class="btn btn-secondary">Edit</button>
+                                </div>
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <h3>Session Timeout</h3>
+                                        <p>30 minutes of inactivity</p>
+                                    </div>
+                                    <button class="btn btn-secondary">Edit</button>
+                                </div>
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <h3>Two-Factor Authentication</h3>
+                                        <p>Enabled for all users</p>
+                                    </div>
+                                    <button class="btn btn-secondary">Edit</button>
+                                </div>
+                            </div>
+                            
+                            <div class="settings-section">
+                                <h2>System Configuration</h2>
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <h3>Max Concurrent Users</h3>
+                                        <p>10,000 users</p>
+                                    </div>
+                                    <button class="btn btn-secondary">Edit</button>
+                                </div>
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <h3>Log Retention Period</h3>
+                                        <p>12 months</p>
+                                    </div>
+                                    <button class="btn btn-secondary">Edit</button>
+                                </div>
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <h3>Data Encryption</h3>
+                                        <p>AES-256 encryption at rest, TLS 1.3 in transit</p>
+                                    </div>
+                                    <button class="btn btn-secondary">Edit</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Toast Notifications -->
+        <div id="toastContainer"></div>
+
+        <!-- Modal -->
+        <div id="modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modalTitle">Modal Title</h2>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <div class="modal-body" id="modalBody">
+                    <!-- Modal content goes here -->
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary modal-cancel">Cancel</button>
+                    <button class="btn btn-primary modal-confirm">Confirm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
